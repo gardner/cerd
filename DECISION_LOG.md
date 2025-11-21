@@ -1,0 +1,3 @@
+- 2025-11-21: Proceeding with visualization groundwork by adding dataset metrics generation (per-country source/summary counts) to support future charts. No existing guidance beyond plans/visualization.md, so focusing on lightweight, testable analytics.
+- 2025-11-21: Implemented analytics via stdlib (argparse + pathlib) to avoid new dependencies; outputs per-country source/summary counts for visualizations. Added sys.path injection in tests for root-level module import under uv.
+- 2025-11-21: For Next.js data display, will export static JSON (`dataset-metrics.json`) into `cerd/public/data/` using existing metrics structure (totals + per-country breakdowns) so RSC pages can read from filesystem without runtime APIs/vector stores.

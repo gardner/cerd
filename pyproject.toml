@@ -7,7 +7,13 @@ requires-python = ">=3.12"
 dependencies = [
     "beautifulsoup4>=4.14.2",
     "curl-cffi>=0.13.0",
+    "google-genai>=1.52.0",
+    "gpt-researcher>=0.14.5",
     "lxml>=6.0.2",
+    "markdownify>=1.2.2",
+    "pydantic>=2.12.4",
+    "pypdf>=6.3.0",
+    "python-docx>=1.2.0",
     "transformers>=4.57.1",
 ]
 
