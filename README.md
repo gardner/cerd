@@ -1,79 +1,87 @@
-# UN CERD Document Downloader
+# UN CERD Narrative Engine
 
-This project downloads "Info from Civil Society Organizations" documents from the UN CERD website.
+**Objective**: Transform unstructured Civil Society Organization (CSO) submissions into a dynamic, verifiable, and impactful digital narrative that holds states accountable for racial discrimination.
 
-## Features
-- Extracts document links from the main session page.
-- Organizes downloads by Country (e.g., `data/new_zealand/doc_1.pdf`).
-- Navigates to document detail pages.
-- Identifies and downloads documents with the following priority:
-    1. English PDF
-    2. English DOCX
-    3. Any PDF
-    4. Any DOCX
-- Uses `curl_cffi` to impersonate a browser (Chrome) and handle potential bot detection.
-- Manages dependencies with `uv`.
+## Core Philosophy: "Static Foundation, Dynamic Intelligence"
 
-## Prerequisites
-- Python 3.12+
-- `uv` (Universal Python Package Installer and Manager)
+We are building a lightning-fast, cost-effective static core (Next.js SSG) powered by deep offline analysis (LLM + ML), and then layering on advanced AI features (Vector Search, RAG) for deep research.
 
-## Installation
+## Architecture
 
-1. Clone the repository.
-2. Install dependencies:
-   ```bash
-   uv sync
-   ```
+### 1. The Data Pipeline (Offline "Fact Engine")
+A robust Python pipeline that transforms raw documents into structured JSON data.
+*   **Ingestion**: Extracts text from PDF, DOCX, HTML.
+*   **Analysis**: Uses **Gemini 2.0 Flash** to extract themes, entities (laws, events), and severity scores.
+*   **Aggregation**: Compiles global stats, country profiles, and thematic indexes.
 
-## Usage
+### 2. The Frontend (Next.js 15)
+*   **Static Site Generation (SSG)**: Pre-renders 95% of content for instant load times.
+*   **Visualization**: Interactive charts (Recharts) and complex timelines (D3.js).
+*   **Intelligence Layer**: Future integration of Vector Search and RAG for "Chat with the Data".
 
-### 1. Download Documents
+## Getting Started
 
-To run the downloader:
+### Prerequisites
+*   Python 3.12+
+*   `uv` (Universal Python Package Installer and Manager)
+*   Node.js 18+ (for the frontend)
+*   `GOOGLE_API_KEY` (for the analysis pipeline)
 
-```bash
-uv run download.py
-```
+### Installation
 
-Documents will be downloaded to the `data/` directory, organized by country. The downloader supports PDF, DOCX, DOC, HTML, and other file types, with preference for English PDFs, followed by English DOCX, DOC, HTML, and other formats.
+1.  Clone the repository.
+2.  Install Python dependencies:
+    ```bash
+    uv sync
+    ```
 
-### 2. Summarize Documents
+### Usage
 
-Run `main.py` to generate individual summaries for each document. This script detects the country from the directory structure and includes it in the summary context.
+#### 1. Run the Data Pipeline
+The main build script orchestrates extraction, analysis, and aggregation.
 
 ```bash
-uv run main.py data
+# Process all documents
+uv run scripts/build_data.py
+
+# Run only specific steps
+uv run scripts/build_data.py --skip-extract
+uv run scripts/build_data.py --skip-analyze
+
+# Test with a limit
+uv run scripts/build_data.py --limit 5
 ```
 
-This will:
-- Walk through `data/<country>/` directories.
-- Convert PDF/DOCX files to Markdown.
-- Generate a summary for each document using the LLM, saved as `<filename>.md`.
+Output data is generated in `cerd/public/data/`.
 
-### 3. Generate Country Summaries
-
-Run `summary.py` to generate an aggregated summary for each country.
+#### 2. Run the Frontend (Coming Soon)
+Navigate to the `cerd/` directory and start the Next.js dev server.
 
 ```bash
-uv run summary.py data
+cd cerd
+npm install
+npm run dev
 ```
 
-This will:
-- Iterate through each country directory in `data/`.
-- Collect all individual document summaries (`.md` files) for that country.
-- Generate a `country_summary.md` file in each country's directory.
+## Roadmap
 
-## Testing
+*   **Phase 1: Foundation (Current)**
+    *   [x] Build Data Pipeline (Extract -> Analyze -> Aggregate)
+    *   [ ] Initialize Next.js App
+    *   [ ] Build "Global Pulse" Landing Page & Country Dashboards
 
-To run the unit tests:
+*   **Phase 2: Semantic Discovery**
+    *   [ ] Implement Vector Search ("Ask the Data")
+    *   [ ] Add Network Graphs for thematic connections
 
-```bash
-uv run pytest tests/test_download.py
-```
+*   **Phase 3: Interactive Intelligence**
+    *   [ ] RAG-powered "Chat with the Data"
+    *   [ ] Automated Shadow Report generation
 
 ## Project Structure
 
-- `download.py`: Main script containing the scraping and downloading logic.
-- `tests/`: Unit tests and fixtures.
-- `data/`: Directory where downloaded documents are saved.
+*   `src/pipeline/`: Core Python logic (Extractors, Analyzer, Aggregator).
+*   `scripts/`: Orchestration scripts (`build_data.py`, etc.).
+*   `data/`: Raw and processed data storage.
+*   `cerd/`: Next.js frontend application.
+*   `plans/`: detailed architectural plans and research.
